@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Logo Facultad de Ingeniería en Sistemas Computacionales">
+  <defs>
+    <linearGradient id="fiscGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f4c81"/>
+      <stop offset="100%" stop-color="#092c4c"/>
+    </linearGradient>
+  </defs>
+  <circle cx="60" cy="60" r="56" fill="url(#fiscGrad)" stroke="#38bdf8" stroke-width="3.5"/>
+  <circle cx="60" cy="60" r="47" fill="none" stroke="#ffffff" stroke-opacity="0.25" stroke-width="1.2"/>
+  <rect x="33" y="34" width="54" height="36" rx="8" fill="#ffffff" fill-opacity="0.12" stroke="#7dd3fc" stroke-width="1.8"/>
+  <circle cx="45" cy="46" r="3" fill="#38bdf8"/>
+  <circle cx="75" cy="46" r="3" fill="#38bdf8"/>
+  <path d="M45 46 L60 56 L75 46" fill="none" stroke="#7dd3fc" stroke-width="1.5"/>
+  <text x="60" y="84" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="18" fill="#ffffff" letter-spacing="1.2">FISC</text>
+  <text x="60" y="96" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="6.5" fill="#bae6fd" letter-spacing="0.7">SISTEMAS UTP</text>
+</svg>

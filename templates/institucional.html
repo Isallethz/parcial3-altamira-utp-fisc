@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block titulo %}Presentación Institucional — UTP / FISC{% endblock %}
+{% block contenido %}
+<section class="burbuja-hero">
+  <div class="logos-institucionales">
+    <div class="logo-burbuja" style="border: 2px solid #000000;">
+      <img src="{{ url_for('static', filename='img/logo-utp.png') }}" alt="Logo Universidad Tecnológica de Panamá" width="96" height="96" style="object-fit:contain;">
+      <span style="color:#000000;">UTP</span>
+    </div>
+    <div class="logo-burbuja" style="border: 2px solid #15803d;">
+      <img src="{{ url_for('static', filename='img/logo-fisc.png') }}" alt="Logo Facultad de Ingeniería en Sistemas Computacionales" width="96" height="96" style="object-fit:contain;">
+      <span style="color:#15803d;">FISC</span>
+    </div>
+  </div>
+  <h1 style="color:#000000;margin-bottom:0.3rem;">Universidad Tecnológica de Panamá (UTP)</h1>
+  <h2 style="color:#15803d;margin-bottom:0.3rem;">Facultad de Ingeniería en Sistemas Computacionales (FISC)</h2>
+  <p class="subtitulo-institucional" style="margin-bottom:0.6rem;">Licenciatura en Gestión y Desarrollo de Software</p>
+  <p class="eyebrow">Examen Parcial N° 3 — Caso Industrias Plásticas Altamira, S.A.</p>
+</section>
+
+<div class="grid-burbujas">
+  <article class="tarjeta-burbuja">
+    <span class="badge-burbuja" style="background:#000000;color:#ffffff;">Asignatura</span>
+    <h3>8402 - Administración Financiera</h3>
+    <p>Análisis de estados financieros, flujo de efectivo, razones financieras, sistema Du Pont e indicadores complementarios.</p>
+  </article>
+
+  <article class="tarjeta-burbuja">
+    <span class="badge-burbuja" style="background:#15803d;color:#ffffff;">Docente</span>
+    <h3>Profesor: ABDUL ROHIM</h3>
+    <p>Evaluación integral de diagnóstico financiero y sustentación en vivo sobre Industrias Plásticas Altamira, S.A.</p>
+  </article>
+
+  <article class="tarjeta-burbuja">
+    <span class="badge-burbuja">Integrantes del Grupo</span>
+    <ul class="lista-integrantes">
+      <li>Diego Viña</li>
+      <li>Simon Espino</li>
+      <li>Isalleth Sanchez</li>
+    </ul>
+  </article>
+</div>
+
+<div class="acciones-institucionales">
+  <a class="btn-burbuja" href="{{ url_for('menu') }}">Ir al Menú Principal</a>
+  <a class="btn-burbuja secundario" href="{{ url_for('razones_financieras') }}">Ver Diagnóstico Financiero</a>
+</div>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% from "_macros.html" import estado, icono %}
+{% block titulo %}Análisis horizontal y vertical{% endblock %}
+{% block contenido %}
+{% set tipo = request.args.get('tipo', 'horizontal') %}
+{% set est = request.args.get('estado', 'resultados') %}
+<section class="panel">
+  <h1>Análisis horizontal y vertical</h1>
+  <div style="display:flex;gap:1rem;flex-wrap:wrap;margin:0.75rem 0 1rem;">
+    <div style="display:flex;gap:0.4rem;align-items:center;flex-wrap:wrap;">
+      <strong>Tipo:</strong>
+      {% for t_id, t_lbl in [('horizontal','Horizontal'), ('vertical','Vertical'), ('ambos','Ambos')] %}
+      <a href="?tipo={{ t_id }}&estado={{ est }}" class="chip {{ 'bien' if tipo == t_id else '' }}" style="text-decoration:none;{{ 'background:#1e3a5f;color:#fff;' if tipo == t_id else '' }}">{{ t_lbl }}</a>
+      {% endfor %}
+    </div>
+    <div style="display:flex;gap:0.4rem;align-items:center;flex-wrap:wrap;">
+      <strong>Estado:</strong>
+      {% for e_id, e_lbl in [('resultados','Estado de Resultados'), ('balance','Balance General'), ('ambos','Ambos')] %}
+      <a href="?tipo={{ tipo }}&estado={{ e_id }}" class="chip {{ 'bien' if est == e_id else '' }}" style="text-decoration:none;{{ 'background:#1e3a5f;color:#fff;' if est == e_id else '' }}">{{ e_lbl }}</a>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="graficos">
+    <figure class="widget"><figcaption>Resultados 2024 y 2025 (US$)</figcaption><div class="lienzo-grafico"><canvas id="g-resultados"></canvas></div></figure>
+    <figure class="widget"><figcaption>Vertical del estado de resultados (% de ventas netas)</figcaption><div class="lienzo-grafico"><canvas id="g-margenes"></canvas></div></figure>
+    <figure class="widget"><figcaption>Estructura del activo (% del activo total)</figcaption><div class="lienzo-grafico"><canvas id="g-activos"></canvas></div></figure>
+    <figure class="widget"><figcaption>Estructura del financiamiento (% del activo total)</figcaption><div class="lienzo-grafico"><canvas id="g-financiamiento"></canvas></div></figure>
+  </div>
+</section>
+
+{% for titulo, grupos in horizontal.items() %}
+{% set es_res = 'resultados' in titulo|lower %}
+{% if est == 'ambos' or (est == 'resultados' and es_res) or (est == 'balance' and not es_res) %}
+<section class="panel">
+  {% if tipo in ('horizontal', 'ambos') %}
+  <h2>{{ titulo }}: horizontal</h2>
+  {{ estado(grupos, [{'titulo': '2024', 'campo': 'v2024', 'formato': 'monto'}, {'titulo': '2025', 'campo': 'v2025', 'formato': 'monto'}, {'titulo': 'Variación US$', 'campo': 'absoluta', 'formato': 'monto'}, {'titulo': 'Variación %', 'campo': 'porcentual', 'formato': 'pct'}], 'h-' ~ loop.index) }}
+  {% endif %}
+  {% if tipo in ('vertical', 'ambos') %}
+  <h2>{{ titulo }}: vertical (% {{ 'de ventas netas' if es_res else 'del activo total' }})</h2>
+  {{ estado(grupos, [{'titulo': '2024', 'campo': 'v2024', 'formato': 'monto'}, {'titulo': '% 2024', 'campo': 'pct2024', 'formato': 'pct'}, {'titulo': '2025', 'campo': 'v2025', 'formato': 'monto'}, {'titulo': '% 2025', 'campo': 'pct2025', 'formato': 'pct'}], 'v-' ~ loop.index) }}
+  {% endif %}
+</section>
+{% endif %}
+{% endfor %}
+<script type="application/json" id="datos-graficos">{{ graficos|tojson }}</script>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='vendor/chart.umd.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/graficos.js') }}"></script>
+{% endblock %}

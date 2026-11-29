@@ -1,0 +1,78 @@
+{% from "_macros.html" import icono %}
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Inicio{% endblock %} · Altamira Análisis Financiero</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+  <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+</head>
+<body>
+<div class="app">
+  <nav class="riel riel-educativo" aria-label="Menú principal">
+    <a class="marca" href="/" aria-label="Menú principal" {% if request.endpoint == 'menu' %}aria-current="page"{% endif %}>
+      {{ icono('inicio') }}
+      <span class="riel-texto"><strong>Ir a los módulos</strong></span>
+    </a>
+    {% if request.endpoint != 'institucional' %}
+    {% for endpoint, numero, titulo, descripcion, ico in modulos %}
+    <a href="{{ url_for(endpoint) }}" aria-label="{{ titulo }}" {% if request.endpoint == endpoint %}aria-current="page"{% endif %}>
+      {{ icono(ico) }}
+      <span class="riel-texto"><strong>{{ numero }}. {{ titulo }}</strong></span>
+    </a>
+    {% endfor %}
+    <a href="/manual" class="al-final" aria-label="Manual de uso" {% if request.endpoint == 'manual' %}aria-current="page"{% endif %}>
+      {{ icono('manual') }}
+      <span class="riel-texto"><strong>Manual de uso</strong></span>
+    </a>
+    {% endif %}
+    <a href="{{ url_for('institucional') }}" aria-label="Presentación Institucional" {% if request.endpoint == 'institucional' %}aria-current="page"{% endif %}>
+      {{ icono('inicio') }}
+      <span class="riel-texto"><strong>Presentación</strong></span>
+    </a>
+  </nav>
+
+  <div class="lienzo">
+    <header class="cabecera">
+      <div class="cabecera-marca">
+        <a href="{{ url_for('institucional') }}" class="mini-logos" title="Presentación Institucional">
+          <img src="{{ url_for('static', filename='img/logo-utp.png') }}" alt="Logo Institucional 1" width="32" height="32" style="object-fit:contain;">
+          <img src="{{ url_for('static', filename='img/logo-fisc.png') }}" alt="Logo Institucional 2" width="32" height="32" style="object-fit:contain;">
+        </a>
+        <p>Empresa <strong>{{ empresa }}</strong></p>
+      </div>
+      {% if request.endpoint not in ('institucional', 'manual') %}
+      <ul class="chips">
+        <li class="chip {{ 'bien' if cuadra else 'mal' }}">{{ icono('ok' if cuadra else 'alerta') }}{{ 'Balance cuadrado' if cuadra else 'Balance descuadrado' }}</li>
+        <li class="chip {{ 'bien' if validacion_ok else 'mal' }}">{{ icono('ok' if validacion_ok else 'alerta') }}{{ '2024 reproducido' if validacion_ok else '2024 no coincide' }}</li>
+        {% if modificado %}<li class="chip aviso">Datos modificados</li>{% endif %}
+        <li>
+          <form method="post" action="/restablecer" style="display:inline;">
+            <button type="submit" class="chip accion">Restablecer datos del parcial</button>
+          </form>
+        </li>
+        <li><button type="button" class="chip accion" onclick="window.print()">{{ icono('imprimir') }}Imprimir</button></li>
+      </ul>
+      {% endif %}
+    </header>
+
+    {% with mensajes = get_flashed_messages(with_categories=true) %}
+      {% for categoria, mensaje in mensajes %}<p class="mensaje {{ categoria }}" role="status">{{ mensaje }}</p>{% endfor %}
+    {% endwith %}
+
+    {% if alertas and request.endpoint not in ('institucional', 'manual') %}
+    <div class="alertas" role="alert">
+      {{ icono('alerta') }}
+      <ul>{% for al in alertas %}<li class="{{ al.nivel }}">{{ al.mensaje }}</li>{% endfor %}</ul>
+      <a class="boton" href="/captura">Revisar datos</a>
+    </div>
+    {% endif %}
+
+    <main>{% block contenido %}{% endblock %}</main>
+  </div>
+</div>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

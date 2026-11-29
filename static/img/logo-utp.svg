@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Logo Universidad Tecnológica de Panamá">
+  <defs>
+    <linearGradient id="utpGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6b1d45"/>
+      <stop offset="100%" stop-color="#480e2b"/>
+    </linearGradient>
+  </defs>
+  <circle cx="60" cy="60" r="56" fill="url(#utpGrad)" stroke="#d4af37" stroke-width="3.5"/>
+  <circle cx="60" cy="60" r="47" fill="none" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1.2"/>
+  <path d="M34 40 h52 v12 c0 18-11 31-26 37 c-15-6-26-19-26-37 z" fill="#ffffff" fill-opacity="0.12" stroke="#d4af37" stroke-width="1.8"/>
+  <text x="60" y="64" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="24" fill="#ffffff" letter-spacing="1.5">UTP</text>
+  <text x="60" y="81" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="7.5" fill="#f3d98b" letter-spacing="0.8">PANAMÁ</text>
+</svg>
