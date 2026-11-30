@@ -28,7 +28,7 @@ def generar():
     texto = (DOCS / "manual_usuario.md").read_text(encoding="utf-8")
     for original, sustituto in REEMPLAZOS.items():
         texto = texto.replace(original, sustituto)
-    cuerpo = markdown.markdown(texto, extensions=["tables"])
+    cuerpo = markdown.markdown(texto, extensions=["tables", "fenced_code"])
     html = f"<html><head><meta charset='utf-8'><style>{ESTILO}</style></head><body>{cuerpo}</body></html>"
     with open(DOCS / "manual_usuario.pdf", "wb") as salida:
         if pisa.CreatePDF(html, dest=salida, encoding="utf-8").err:
