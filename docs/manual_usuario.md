@@ -4,7 +4,7 @@ Sistema web que genera los estados y análisis financieros de Industrias Plásti
 
 ## 1. Instalación y arranque
 
-Requiere Python 3.12 o superior. En una terminal, dentro de la carpeta `sistema`:
+Requiere Python 3.12 o superior. En una terminal, dentro de la carpeta del proyecto:
 
 ```bash
 python3 -m venv .venv
@@ -27,7 +27,7 @@ La barra lateral lleva al menú principal, a los siete módulos y a este manual.
 | Datos modificados | Los datos actuales difieren de los originales |
 | Imprimir | Imprime la pantalla o la guarda como PDF |
 
-Cuando hay un problema aparece una alerta roja en todas las pantallas, con la diferencia en US$. En los estados financieros, haga clic en el título de una sección para ocultar o mostrar sus cuentas.
+Cuando hay un problema aparece una alerta roja en todas las pantallas, salvo en el manual y la presentación, con la diferencia en US$. En los estados financieros, haga clic en el título de una sección para ocultar o mostrar sus cuentas.
 
 ## 3. Captura y modificación de datos
 
