@@ -110,6 +110,14 @@ def test_manual_pdf_tiene_como_maximo_tres_paginas(cliente):
     assert cliente.get("/manual.pdf").mimetype == "application/pdf"
 
 
+def test_manual_muestra_el_contenido_markdown(cliente):
+    pagina = html(cliente, "/manual")
+    assert "<h1>Manual de uso" in pagina
+    assert "<h2>1. Instalación y arranque</h2>" in pagina
+    assert "<h2>7. Validación y respaldo</h2>" in pagina
+    assert "<table>" in pagina
+
+
 @pytest.mark.parametrize("ruta", ["/captura", "/captura/ajuste", "/restaurar"])
 @pytest.mark.parametrize("cabeceras", [{"Origin": "http://sitio-ajeno.example"}, {"Origin": "null"},
                                        {"Referer": "http://sitio-ajeno.example/pagina"}])
