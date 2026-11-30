@@ -21,10 +21,16 @@
     </div>
   </div>
   <div class="graficos">
+    {% if est in ('resultados', 'ambos') and tipo in ('horizontal', 'ambos') %}
     <figure class="widget"><figcaption>Resultados 2024 y 2025 (US$)</figcaption><div class="lienzo-grafico"><canvas id="g-resultados"></canvas></div></figure>
+    {% endif %}
+    {% if est in ('resultados', 'ambos') and tipo in ('vertical', 'ambos') %}
     <figure class="widget"><figcaption>Vertical del estado de resultados (% de ventas netas)</figcaption><div class="lienzo-grafico"><canvas id="g-margenes"></canvas></div></figure>
+    {% endif %}
+    {% if est in ('balance', 'ambos') and tipo in ('vertical', 'ambos') %}
     <figure class="widget"><figcaption>Estructura del activo (% del activo total)</figcaption><div class="lienzo-grafico"><canvas id="g-activos"></canvas></div></figure>
     <figure class="widget"><figcaption>Estructura del financiamiento (% del activo total)</figcaption><div class="lienzo-grafico"><canvas id="g-financiamiento"></canvas></div></figure>
+    {% endif %}
   </div>
 </section>
 

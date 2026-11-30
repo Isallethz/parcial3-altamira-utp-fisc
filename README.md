@@ -1,4 +1,4 @@
-# Sistema de Análisis Financiero — Industrias Plásticas Altamira, S.A.
+# altamira-analisis-financiero-utp
 
 **Universidad Tecnológica de Panamá (UTP)**  
 **Facultad de Ingeniería en Sistemas Computacionales (FISC)**  
@@ -9,30 +9,36 @@
 
 ---
 
-## Descripción del Proyecto
-Aplicación web desarrollada en **Python (Flask)** para el **Examen Parcial N° 3 (Caso Industrias Plásticas Altamira, S.A.)**. Procesa dinámicamente las 50 cuentas de la balanza de comprobación de 2025, los estados financieros de 2024 y el balance de 2023, generando todos los análisis exigidos sin valores quemados.
+## Descripción
+Aplicación web en **Python (Flask)** para el **Examen Parcial N° 3 — Caso Industrias Plásticas Altamira, S.A.** (2024–2025). Calcula dinámicamente todos los estados financieros, flujo de efectivo, 13 razones financieras, sistema Du Pont, análisis horizontal/vertical e indicadores complementarios del Punto 7 a partir de las 50 cuentas de 2025 y los datos base de 2023–2024.
 
-![Dashboard y Menú Principal](docs/img/menu-principal.png)
+## Cómo iniciar el aplicativo paso a paso
+1. Entre a la carpeta del proyecto:
+   ```bash
+   cd altamira-app
+   ```
+2. Instale las dependencias:
+   ```bash
+   pip install -r requirements.txt
+   ```
+3. Ejecute explícitamente con Python (evite ejecutar solo `app.py` en Windows para que no se abra en VS Code):
+   ```bash
+   python app.py
+   ```
+4. Abra en su navegador: `http://127.0.0.1:5000`
 
-## Módulos Implementados
-1. **Dashboard Ejecutivo (`/`):** Resumen 2025, semáforo de las 13 razones, KPIs clave y prueba de validación contra 2024.
-2. **1. Captura de datos (`/captura`):** Edición en vivo de las 50 cuentas de 2025, estados 2023–2024 y parámetros, con validación `Activos = Pasivos + Capital` y botón **Restablecer datos del parcial**.
-3. **2. Estado de resultados (`/resultados`):** Ventas netas, costo de ventas, utilidad bruta, UAII, ISR (25%), utilidad neta y UPA.
-4. **3. Balance general (`/balance`):** Comparativo 2024–2025 y conciliación automática de utilidades retenidas.
-5. **4. Flujo de efectivo (`/flujo`):** Método indirecto y cálculo de flujo de efectivo libre.
-6. **5. Razones financieras (`/razones`):** 13 razones filtrables por categoría activa (`Rentabilidad`, `Utilización de activos`, `Liquidez`, `Utilización de deudas`, `Sistema Du Pont` y `Ver todas`).
-7. **6. Horizontal y vertical (`/analisis`):** Filtros por Tipo (`Horizontal`, `Vertical`, `Ambos`) y Estado (`Estado de Resultados`, `Balance General`, `Ambos`) + gráficos Chart.js.
-8. **7. Indicadores complementarios (`/complementarios`):** Escudo fiscal, costo después de impuestos, valor en libros por acción, conciliación de ventas por producto, utilidad vs. flujo, Du Pont descompuesto y costo de la política de crédito.
-9. **Presentación institucional (`/institucional`)** y **Manual de uso (`/manual`)**.
+## Módulos disponibles
+- **Dashboard (`/`):** KPIs 2025, semáforo de las 13 razones y validación 2024.
+- **1. Captura de datos (`/captura`):** Edición en vivo por pestañas (`Balanza 2025`, `Estados 2024`, `Balance 2023`, `Datos complementarios`) y botón **Restablecer datos del parcial**.
+- **2. Estado de resultados (`/resultados`)** y **3. Balance general (`/balance`)**.
+- **4. Flujo de efectivo (`/flujo`)** (método indirecto y flujo libre).
+- **5. Razones financieras (`/razones`)** (filtro por categoría activa y Du Pont).
+- **6. Horizontal y vertical (`/analisis`)** (filtros por Tipo y Estado + gráficos).
+- **7. Indicadores complementarios (`/complementarios`)** (Punto 7 completo).
+- **Presentación (`/institucional`)** y **Manual de uso (`/manual`)**.
 
-## Instalación y Ejecución
-```bash
-pip install -r requirements.txt
-python app.py
-```
-Abrir en el navegador: `http://127.0.0.1:5000`
-
-## Documentos del Entregable
-- `docs/Informe_Ejecutivo_Altamira.docx` — Diagnóstico integral 2024–2025 y respuestas detalladas.
-- `Manual_Uso_Altamira.docx` — Guía rápida de uso.
-- `Pruebas_Modulos_Altamira.pdf` — Reporte consolidado de pruebas.
+## Documentos generados
+- `docs/Informe_Ejecutivo_Altamira.docx`
+- `docs/estudio/Guion_Sustentacion_Altamira.docx`
+- `docs/estudio/Guia_Estudio_Didactica_Altamira.docx`
+- `docs/estudio/Adecuacion_Estudio_Sistema_Altamira.docx`

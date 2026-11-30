@@ -13,9 +13,11 @@ const porciento = (v) => v.toFixed(2) + " %";
 const rejilla = { color: "rgba(20,26,46,0.07)" };
 
 function porAnio(id, etiquetas, serie, formato, horizontal = false) {
+  const el = document.getElementById(id);
+  if (!el) return;
   const eje = { grid: rejilla, ticks: { callback: (v) => (formato === dolares ? (v / 1e6).toLocaleString("en-US") + " M" : v + " %") } };
   const categorias = { grid: { display: false } };
-  new Chart(document.getElementById(id), {
+  new Chart(el, {
     type: "bar",
     data: {
       labels: etiquetas,
@@ -30,7 +32,9 @@ function porAnio(id, etiquetas, serie, formato, horizontal = false) {
 }
 
 function estructura(id, partes) {
-  new Chart(document.getElementById(id), {
+  const el = document.getElementById(id);
+  if (!el) return;
+  new Chart(el, {
     type: "bar",
     data: {
       labels: ["2024", "2025"],
