@@ -4,7 +4,7 @@ Sistema web que genera los estados y análisis financieros de Industrias Plásti
 
 ## 1. Instalación y arranque
 
-Requiere Python 3.12 o superior. En una terminal, dentro de la carpeta `sistema`:
+Requiere Python 3.12 o superior. En una terminal, dentro de la carpeta del proyecto:
 
 ```bash
 python3 -m venv .venv
@@ -18,7 +18,7 @@ Las pruebas automáticas se ejecutan con `.venv/bin/pytest`.
 
 ## 2. Navegación
 
-La barra lateral de iconos lleva al menú principal, a los siete módulos y a este manual. Al pasar el cursor se muestra el nombre de cada uno. La parte superior indica:
+La barra lateral lleva al menú principal, a los siete módulos y a este manual. Cada opción muestra su nombre. La parte superior indica:
 
 | Indicador | Significado |
 |---|---|
@@ -27,7 +27,7 @@ La barra lateral de iconos lleva al menú principal, a los siete módulos y a es
 | Datos modificados | Los datos actuales difieren de los originales |
 | Imprimir | Imprime la pantalla o la guarda como PDF |
 
-Cuando hay un problema aparece una alerta roja en todas las pantallas, con la diferencia en US$. En los estados financieros, haga clic en el título de una sección para ocultar o mostrar sus cuentas.
+Cuando hay un problema aparece una alerta roja en todas las pantallas, salvo en el manual y la presentación, con la diferencia en US$. En los estados financieros, haga clic en el título de una sección para ocultar o mostrar sus cuentas.
 
 ## 3. Captura y modificación de datos
 
@@ -51,7 +51,7 @@ Con contrapartida se registra la partida doble y el sistema recalcula el impuest
 | Se pagan más intereses | Gastos por intereses | Caja y bancos |
 | Nueva compra de maquinaria con préstamo | Maquinaria y equipo | Préstamo bancario a largo plazo |
 
-La tabla **Razones que cambiaron** compara cada razón con los datos originales, con su dirección y si mejora o empeora. El botón **Restaurar datos originales** deshace todos los cambios. Las cuentas de 2024 se editan directamente en su pestaña; si deja de cumplirse el balance o la conciliación, aparece la alerta.
+La tabla **Razones que cambiaron** compara cada razón con los datos originales, con su dirección y si mejora o empeora. El botón **Restablecer datos del parcial** deshace todos los cambios. Las cuentas de 2024 se editan directamente en su pestaña; si deja de cumplirse el balance o la conciliación, aparece la alerta.
 
 ## 4. Módulos de resultados
 
@@ -61,7 +61,7 @@ La tabla **Razones que cambiaron** compara cada razón con los datos originales,
 
 **Flujo de efectivo.** Método indirecto; use el selector 2025 / 2024. Muestra la conciliación con Caja y bancos y el flujo de efectivo libre (flujo de operación - compra de activos fijos - dividendos pagados). La deuda a largo plazo se presenta como cambio neto.
 
-**Razones financieras.** Las 13 razones en cuatro categorías, con un comentario por categoría que cambia según los datos, y el sistema Du Pont (ROA = margen × rotación de activos; ROE = ROA × (1 - deudas/activos)). El semáforo compara con el promedio de la industria:
+**Razones financieras.** Las 13 razones en cuatro categorías, con un comentario por categoría que cambia según los datos, y el sistema Du Pont (ROA = margen × rotación de activos; ROE = ROA ÷ (1 - deudas/activos)). El semáforo compara con el promedio de la industria:
 
 | Color | Texto | Regla |
 |---|---|---|

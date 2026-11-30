@@ -222,7 +222,7 @@ def crear_app(ruta_actual=RUTA_ACTUAL, pruebas=False):
     @app.get("/manual")
     def manual():
         texto = (RAIZ / "docs" / "manual_usuario.md").read_text(encoding="utf-8")
-        return pagina("manual.html", contenido=markdown.markdown(texto, extensions=["tables"]))
+        return pagina("manual.html", contenido=markdown.markdown(texto, extensions=["tables", "fenced_code"]))
 
     @app.get("/manual.pdf")
     def manual_pdf():
