@@ -29,6 +29,7 @@
   </aside>
 
   <section class="panel ancho">
+    {% if pestana == '2025' %}
     <h2>Modificar una cuenta 2025</h2>
     <form method="post" action="/captura/ajuste" class="barra-ajuste">
       <label>Cuenta
@@ -45,6 +46,7 @@
         </select></label>
       <button class="boton">{{ icono('mas') }}Aplicar</button>
     </form>
+    {% endif %}
     <p class="nota">Con contrapartida se registra la partida doble y el ISR del periodo y por pagar se recalculan. Sin contrapartida el balance quedará descuadrado y verá la alerta.</p>
 
     {% if cambios %}
