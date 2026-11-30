@@ -6,7 +6,15 @@
 <div class="columnas">
   <aside class="panel">
     <h1>Razones financieras</h1>
-    <div class="widget centrado">{{ dial(filas) }}<p class="nota">Cada marca es una razón de 2025</p></div>
+    <div class="widget centrado">{{ dial(filas) }}<p class="nota">2025 vs Industria (cumplimiento actual)</p></div>
+    <div class="widget" style="margin-top:0.75rem;">
+      <h3 style="font-size:0.9rem;margin-bottom:0.4rem;">Variación 2024 vs 2025</h3>
+      <dl class="cuadre" style="font-size:0.82rem;">
+        {% for f in filas if f.clave in ('margen_utilidad', 'roe', 'ppc', 'razon_circulante', 'deuda_activos', 'rotacion_interes') %}
+        <div><dt>{{ f.nombre }}</dt><dd>{{ f.valor_2024|medida(f.unidad) }} → {{ f.valor_2025|medida(f.unidad) }}</dd></div>
+        {% endfor %}
+      </dl>
+    </div>
     <ul class="pildoras">
       {% for clave, titulo in categorias.items() %}
       <li><a href="?cat={{ clave }}" {% if cat_activa == clave %}style="background:#1e3a5f;color:#ffffff;border-radius:12px;"{% endif %}><span><strong>{{ titulo }}</strong></span><b class="badge">{{ filas|selectattr('categoria', 'equalto', clave)|list|length }}</b>{{ icono('chevron') }}</a></li>

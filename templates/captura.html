@@ -12,6 +12,7 @@
     </ul>
 
     <div class="widget">
+      {% if pestana == '2025' %}
       <h3>Cuadre 2025</h3>
       <dl class="cuadre">
         <div><dt>Total Debe</dt><dd>{{ totales[0]|monto }}</dd></div>
@@ -21,11 +22,32 @@
         <div><dt>Diferencia</dt><dd>{{ a.balances[2025].diferencia|monto }}</dd></div>
       </dl>
       <span class="semaforo {{ 'verde' if a.balances[2025].cuadra and totales[0] == totales[1] else 'rojo' }}"><i></i>{{ 'Cuadra' if a.balances[2025].cuadra and totales[0] == totales[1] else 'No cuadra' }}</span>
+      {% elif pestana == '2024' %}
+      <h3>Cuadre 2024</h3>
+      <dl class="cuadre">
+        <div><dt>Activos 2024</dt><dd>{{ a.balances[2024].total_activos|monto }}</dd></div>
+        <div><dt>Pasivos + Capital</dt><dd>{{ a.balances[2024].total_pasivo_capital|monto }}</dd></div>
+        <div><dt>Diferencia</dt><dd>{{ a.balances[2024].diferencia|monto }}</dd></div>
+      </dl>
+      <span class="semaforo {{ 'verde' if a.balances[2024].cuadra else 'rojo' }}"><i></i>{{ 'Cuadra' if a.balances[2024].cuadra else 'Descuadrado' }}</span>
+      {% elif pestana == '2023' %}
+      <h3>Cuadre 2023</h3>
+      <dl class="cuadre">
+        <div><dt>Activos 2023</dt><dd>{{ a.balances[2023].total_activos|monto }}</dd></div>
+        <div><dt>Pasivos + Capital</dt><dd>{{ a.balances[2023].total_pasivo_capital|monto }}</dd></div>
+        <div><dt>Diferencia</dt><dd>{{ a.balances[2023].diferencia|monto }}</dd></div>
+      </dl>
+      <span class="semaforo {{ 'verde' if a.balances[2023].cuadra else 'rojo' }}"><i></i>{{ 'Cuadra' if a.balances[2023].cuadra else 'Descuadrado' }}</span>
+      {% else %}
+      <h3>Parámetros clave</h3>
+      <dl class="cuadre">
+        <div><dt>Acciones</dt><dd>{{ "{:,.0f}".format(datos.complementarios.acciones) }}</dd></div>
+        <div><dt>Valor nominal</dt><dd>{{ datos.complementarios.valor_nominal|usd_accion }}</dd></div>
+        <div><dt>Tasa ISR</dt><dd>{{ datos.complementarios.tasa_isr }} %</dd></div>
+        <div><dt>Año comercial</dt><dd>{{ datos.complementarios.dias_anio }} días</dd></div>
+      </dl>
+      {% endif %}
     </div>
-
-    <form method="post" action="/restaurar">
-      <button class="boton secundario" {% if not modificado %}disabled{% endif %}>Restaurar datos originales</button>
-    </form>
   </aside>
 
   <section class="panel ancho">
@@ -47,7 +69,9 @@
       <button class="boton">{{ icono('mas') }}Aplicar</button>
     </form>
     {% endif %}
+    {% if pestana == '2025' %}
     <p class="nota">Con contrapartida se registra la partida doble y el ISR del periodo y por pagar se recalculan. Sin contrapartida el balance quedará descuadrado y verá la alerta.</p>
+    {% endif %}
 
     {% if cambios %}
     <details class="bloque" open>
